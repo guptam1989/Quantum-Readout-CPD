@@ -1,0 +1,49 @@
+{
+ "tables_s": 19.538350820541382,
+ "validation": {
+  "Z": {
+   "n_windows": 20,
+   "shots": 4096,
+   "max_abs_z": 2.9491995282503356,
+   "max_abs_pair_corr": 0.048599883526120886,
+   "corr_bound_3se": 0.046875
+  },
+  "X": {
+   "n_windows": 20,
+   "shots": 4096,
+   "max_abs_z": 3.141052263403456,
+   "max_abs_pair_corr": 0.04427701103815095,
+   "corr_bound_3se": 0.046875
+  }
+ },
+ "gate_order_diff": 1.1102230246251565e-16,
+ "qae": {
+  "physical_path": [
+   103,
+   104,
+   111,
+   122,
+   123,
+   124,
+   125,
+   126
+  ],
+  "physical_trash_qubits": [
+   123,
+   111,
+   104
+  ],
+  "ops": {
+   "rz": 127,
+   "sx": 88,
+   "ecr": 27,
+   "x": 5,
+   "save_probabilities": 1
+  },
+  "depth": 110,
+  "two_qubit_gates": 27,
+  "active_qubits": 8
+ },
+ "qae_s_per_window": 0.023114655017852783,
+ "routed_vs_qsim_max_abs_diff": 2.1094237467877974e-15
+}

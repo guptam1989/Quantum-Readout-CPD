@@ -1,0 +1,12 @@
+\begin{tabular}{lcccccccccc}
+\toprule
+Fault & \multicolumn{3}{c}{RBC (proposed)} & \multicolumn{3}{c}{Fidelity $k=1$, CUSUM, $B=50$} & Fidelity $k=32$, CUSUM & Combined (A8) & RBC, $Z$+$X$ & Type \\
+ & F1 & Recall & Delay & F1 & Recall & Delay & F1 & F1 & F1 & acc. \\
+\midrule
+Amplitude 4$^\circ$ & \textbf{0.697} & 0.573 & 1008 & 0.276 & 0.168 & 1224 & 0.243 & 0.242 & 0.819 & 0.782 \\
+Phase 4$^\circ$ & \textbf{0.723} & 0.608 & 1104 & 0.402 & 0.268 & 936 & 0.265 & 0.258 & 0.361 & 0.745 \\
+Delay 4\% & \textbf{0.974} & 1.000 & 36 & 0.969 & 1.000 & 24 & 0.931 & 0.899 & 0.970 & 0.995 \\
+\midrule
+FA/1000 & 1.41 &  &  & 1.32 &  &  & 2.55 & 4.44 & 1.81 &  \\
+\bottomrule
+\end{tabular}

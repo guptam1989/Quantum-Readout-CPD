@@ -1,0 +1,3 @@
+Tscharke quantum autoencoder multivariate time series anomaly detection IT telemetry 2025
+Tscharke Issel Debus quantum autoencoder anomaly detection QCE 2025
+Adams MacKay Bayesian online changepoint detection arXiv 2007

@@ -1,0 +1,5 @@
+Item,Result
+Validation FA <= 1/1000 windows for every model,PASS
+"QAE final validation loss by depth (mean over seeds, sigmas); should not increase with L","{""QAE L=1"": 0.4571, ""QAE L=2"": 0.3513, ""QAE L=3"": 0.3528, ""QAE L=4"": 0.2223} NOT MONOTONE"
+Mahalanobis detects largest change of every type (F1 at m=2),"{'correlation': 0.941, 'drift': 0.925, 'frequency': 0.934, 'mean': 0.934, 'variance': 0.934} PASS"
+"All (seed, sigma) jobs finished for every model",PASS

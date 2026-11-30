@@ -1,0 +1,63 @@
+{
+ "rows": [
+  {
+   "key": "combined",
+   "method": "Z+X combined rule (proposed)",
+   "params": "0",
+   "training": "moments only",
+   "shots": "2 or 16",
+   "ms_per_window": 0.0195035915367487
+  },
+  {
+   "key": "twomoment",
+   "method": "Classical two-moment combined",
+   "params": "0",
+   "training": "moments only",
+   "shots": "n/a",
+   "ms_per_window": 0.015564598767768318
+  },
+  {
+   "key": "aeh1",
+   "method": "Classical autoencoder, h=1",
+   "params": "25",
+   "training": "gradient descent",
+   "shots": "n/a",
+   "ms_per_window": 0.0026790321070125434
+  },
+  {
+   "key": "qae",
+   "method": "Trained QAE, L=1 (classical simulation of the score)",
+   "params": "16",
+   "training": "variational",
+   "shots": "16 to 1,024 (here exact)",
+   "ms_per_window": 0.015628054488177705
+  },
+  {
+   "key": "bocpd",
+   "method": "BOCPD",
+   "params": "0",
+   "training": "prior moments",
+   "shots": "n/a",
+   "ms_per_window": 0.08868974921240555
+  },
+  {
+   "key": "rulsif",
+   "method": "RuLSIF",
+   "params": "0",
+   "training": "kernel width",
+   "shots": "n/a",
+   "ms_per_window": 0.010194039025260665
+  },
+  {
+   "key": "lstmae",
+   "method": "LSTM autoencoder",
+   "params": "3976",
+   "training": "gradient descent",
+   "shots": "n/a",
+   "ms_per_window": 0.008661710142301835
+  }
+ ],
+ "cpu": "AMD EPYC 9354, one core",
+ "streams": 60,
+ "host": "master"
+}

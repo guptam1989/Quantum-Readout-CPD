@@ -1,0 +1,24 @@
+#!/bin/bash
+# A6: 8 independent single-process shards per job (no multiprocessing pool: on this cluster pool workers were killed repeatedly).
+# Shards are assigned by a stable hash of the task, so jobs may start at different times.
+#   qsub -q workq -l select=1:ncpus=8:mem=30gb:ngpus=0 -v TASKS=closed6+qae_l1,K0=0,N=24 scripts/a6_shards.pbs
+#   optional: DATASETS=harth,... SEEDS=0-19 TABLES=1 STAGE1H=1
+#PBS -N a6_shards
+#PBS -l walltime=24:00:00
+#PBS -j oe
+cd "${PBS_O_WORKDIR:-.}"  # submit from the repository root
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 QAE_WORKERS=1
+PY="../qae_env/venv/bin/python -I"
+TASKS=${TASKS//+/,}; DATASETS=${DATASETS//+/,}   # qsub -v splits on commas: use + inside values
+DS=${DATASETS:-harth,har70plus,dsads,paderborn,uschad,motionsense,wisdm,cwru,pamap2}
+SD=${SEEDS:-0-19}
+if [ -n "$TABLES" ]; then $PY run_a6.py --tasks tables > logs/a6_tables.log 2>&1; fi
+for j in 0 1 2 3 4 5 6 7; do
+  if [ -n "$STAGE1H" ]; then
+    $PY run_stage1h.py --seeds 0-19 --shard $j/8 > logs/a6_stage1h_$j.log 2>&1 &
+  else
+    k=$((K0 + j))
+    $PY run_a6.py --tasks $TASKS --datasets $DS --seeds $SD --shard $k/$N > logs/a6_${TASKS//,/_}_${k}of${N}.log 2>&1 &
+  fi
+done
+wait

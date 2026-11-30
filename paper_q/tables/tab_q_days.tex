@@ -1,0 +1,23 @@
+\begin{tabular}{llccccc}
+\toprule
+Processor & Detector & Main run & Day 1 & Day 2 & Day 3 & Switch alarms \\
+\midrule
+ibm\_kingston & RBC & 1.05 & 0.67 & 0.53 & 0.77 & 0.227 \\
+ & RBC, $Z$+$X$ & 1.06 & 0.60 & 0.46 & 0.72 & 0.208 \\
+ & Fidelity $k=1$, CUSUM, $B=50$ & 1.03 & 0.72 & 0.33 & 0.72 & 0.073 \\
+ & Fidelity $k=1$, combined, $B=50$ & 1.12 & 0.71 & 0.31 & 0.75 & 0.249 \\
+ & Fidelity $k=32$, CUSUM, $B=50$ & 1.26 & 0.77 & 0.37 & 0.63 & 0.123 \\
+ & Combined, three bases & 1.37 & 0.30 & 0.23 & 0.62 & 0.116 \\
+ & Spectral, register mean, $W=50$ & 1.03 & 0.66 & 0.30 & 0.71 & 0.137 \\
+ & Spectral, per qubit, $W=16$ & 1.07 & 1.04 & 1.01 & 1.09 & 0.243 \\
+\midrule
+ibm\_fez & RBC & 1.41 & 4.48 & 1.76 & 2.70 & 0.349 \\
+ & RBC, $Z$+$X$ & 1.81 & 5.03 & 1.93 & 2.98 & 0.358 \\
+ & Fidelity $k=1$, CUSUM, $B=50$ & 1.32 & 2.49 & 1.34 & 1.90 & 0.367 \\
+ & Fidelity $k=1$, combined, $B=50$ & 2.53 & 6.71 & 2.69 & 4.49 & 0.362 \\
+ & Fidelity $k=32$, CUSUM, $B=50$ & 2.55 & 11.01 & 2.58 & 3.77 & 0.239 \\
+ & Combined, three bases & 4.44 & 14.50 & 4.39 & 7.41 & 0.268 \\
+ & Spectral, register mean, $W=50$ & 1.83 & 3.57 & 2.05 & 3.17 & 0.263 \\
+ & Spectral, per qubit, $W=16$ & 0.91 & 0.90 & 1.13 & 0.97 & 0.258 \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,6 @@
+Regime,Events,Z-MEWMA multi n=1,Z-MEWMA multi n=16,ZX-MEWMA multi n=8+8,Classical MEWMA multi,Classical T2->CUSUM,QAE L=1,QAE L=3,AE h=1
+downstairs,175,0.66,0.90,0.95,0.90,0.96,0.90,0.79,0.96
+jog,175,0.97,0.97,0.97,0.97,0.99,0.99,0.96,0.98
+sit,175,0.99,0.99,0.98,0.98,0.98,0.99,0.99,0.99
+stand,175,0.99,0.97,0.96,0.96,0.97,1.00,0.98,0.99
+upstairs,175,0.42,0.65,0.84,0.72,0.91,0.82,0.71,0.84

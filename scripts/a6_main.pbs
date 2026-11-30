@@ -1,0 +1,10 @@
+#!/bin/bash
+# A6 main runs (closed-form + trained QAE L=1), eight datasets, sharded over two jobs:  qsub -v SHARD=0/2 scripts/a6_main.pbs
+#PBS -N a6_main
+#PBS -q workq
+#PBS -l select=1:ncpus=8:mem=30gb:ngpus=0
+#PBS -l walltime=24:00:00
+#PBS -j oe
+cd "${PBS_O_WORKDIR:-.}"  # submit from the repository root
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 QAE_WORKERS=8
+../qae_env/venv/bin/python -I run_a6.py --tasks closed6,qae_l1 --datasets harth,har70plus,dsads,uschad,motionsense,wisdm,cwru,pamap2 --seeds 0-19 --shard ${SHARD} > logs/a6_main_${SHARD/\//of}.log 2>&1

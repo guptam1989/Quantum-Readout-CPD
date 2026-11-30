@@ -1,0 +1,20 @@
+# Stage 1 configuration (EXPERIMENT_PLAN.md Section 4). Read by run_stage1.py / tune_stage1.py.
+seeds: [0, 1, 2, 3, 4]
+sigmas: [0.5, 1.0]
+tuning_seed: 9000          # separate synthetic data (validation split only) used for hyperparameter tuning
+n_train_streams: 28
+n_val_streams: 40
+n_test_per_condition: 50
+change_types: [mean, variance, frequency, correlation, drift]
+sizes: [0.25, 0.5, 1.0, 2.0]
+tolerance_windows: 30
+fa_target_per_window: 0.001
+cusum_k: 0.5
+restarts: 3
+batch: 256
+qae_default: {lr: 0.03, epochs: 40}
+ae_default: {lr: 0.01, epochs: 40}
+tuning_trials: 30
+tuning_space: {lr_min: 0.003, lr_max: 0.3, epochs: [20, 40, 60]}
+shots: [256, 1024, 4096]
+workers: 31

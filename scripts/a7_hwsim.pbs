@@ -1,0 +1,9 @@
+#!/bin/bash
+# A7 hardware pipeline on the LOCAL SIMULATOR only (FakeKingston noise model, MPS): dry run first, then the full-size run.
+#PBS -N a7_hwsim
+#PBS -l walltime=06:00:00
+#PBS -j oe
+cd "${PBS_O_WORKDIR:-.}"  # submit from the repository root
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+PY="../qae_env/venv/bin/python -I"
+$PY hw7.py run --dry > logs/a7_hwsim_dry.log 2>&1 && $PY hw7.py run > logs/a7_hwsim_full.log 2>&1

@@ -1,0 +1,10 @@
+#!/bin/bash
+# A6 device-noise tasks (seeds 0-4, nine datasets). Submit with a dependency on the main and side jobs; rerunnable (resumable).
+#PBS -N a6_noise
+#PBS -q cpuq
+#PBS -l select=1:ncpus=8:mem=30gb
+#PBS -l walltime=24:00:00
+#PBS -j oe
+cd "${PBS_O_WORKDIR:-.}"  # submit from the repository root
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 QAE_WORKERS=8
+../qae_env/venv/bin/python -I run_a6.py --tasks qae_l1,noise --seeds 0-4 > logs/a6_noise.log 2>&1

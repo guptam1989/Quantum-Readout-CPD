@@ -1,0 +1,3 @@
+- B=0: QAE L=3 finished for 4 of 25 units, not reported
+- B=0: QAE L=1 was not run
+- B=40: QAE L=1 was not run

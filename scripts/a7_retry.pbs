@@ -1,0 +1,31 @@
+#!/bin/bash
+# A7 shards with automatic restart. On this node the processes of a running job were killed from outside (twice on
+# 2026-11-20, each time one second after another user's job aborted), while the job script itself survived. Every shard is
+# therefore re-run until it reports 0 remaining tasks (finished units are kept, see done() in run_a7.py).
+#   qsub -q workq -l select=1:ncpus=8:mem=30gb:ngpus=0 -v TASKS=qaetune7+noise7 scripts/a7_retry.pbs
+#PBS -N a7_retry
+#PBS -l walltime=24:00:00
+#PBS -j oe
+cd "${PBS_O_WORKDIR:-.}"  # submit from the repository root
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 QAE_WORKERS=1
+PY="../qae_env/venv/bin/python -I"
+TASKS=${TASKS//+/,}; DATASETS=${DATASETS//+/,}
+DS=${DATASETS:-harth,har70plus,dsads,paderborn,uschad,motionsense,wisdm,cwru,pamap2}
+SD=${SEEDS:-0-19}
+TAG=${TASKS//,/_}
+for j in 0 1 2 3 4 5 6 7; do
+  (
+    LOG=logs/a7_${TAG}_${j}of8_retry.log
+    for a in $(seq 1 400); do
+      echo "attempt $a $(date +%T)" >> $LOG
+      TMP=logs/.a7_${TAG}_${j}_attempt.log
+      $PY run_a7.py --tasks $TASKS --datasets $DS --seeds $SD --shard $j/8 > $TMP 2>&1
+      rc=$?
+      cat $TMP >> $LOG
+      echo "exit $rc $(date +%T)" >> $LOG
+      if head -1 $TMP | grep -q ": 0 tasks"; then break; fi
+      sleep 30
+    done
+  ) &
+done
+wait

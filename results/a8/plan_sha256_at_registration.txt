@@ -1,0 +1,16 @@
+EXPERIMENT_PLAN.md sha256 04fad34fec8a17b42dccb256d1391dd49dcb74463a8ea6c7bce097c9033743f8 at registration of Amendment A8, 2026-11-20T15:57Z (before any A8 code was run on any data)
+EXPERIMENT_PLAN.md sha256 c2bc3302f4e3ceb5b9c31e16731700b3c65a008370a68ac12a6fb78152c119df after the A8 implementation notes, 2026-11-20T16:05Z (before any A8 run)
+EXPERIMENT_PLAN.md sha256 ed76e76669792d20c92d432d239988acd8b930841643e4e6bd35a6515d6d3cbc at registration of Amendment A9, 2026-11-21T04:11Z (before any A8 main hardware job and before the A9 detector was run on any registered seed or hardware outcome)
+EXPERIMENT_PLAN.md sha256 4e8e6f6cd2087dd0731d69ac62b46bdff9990fa73e8e92ea723f02ba4428893e after the A9 implementation notes, 2026-11-21T04:21Z (before any A9 run on a registered seed or on hardware data)
+EXPERIMENT_PLAN.md sha256 e43fbec47f97392e7621d6378097d2a2aa1d7c9d3bdf3a70b02c993a8bd2ff77 after A8 implementation note 8, 2026-11-21T04:30Z (before any main hardware job was sent)
+EXPERIMENT_PLAN.md sha256 12ffb93d082375da391410fece9e5bffea51c588664b096586101eeaf482a329 after A8 implementation note 9, 2026-11-21T04:48Z (before the in-control rerun job ran)
+EXPERIMENT_PLAN.md sha256 13cad6b374f5b6999a40f1f49b441774b84bbad88cfb64c061e11872451bffdd after the A8 and A9 outcome section, 2026-11-22T04:59Z
+EXPERIMENT_PLAN.md sha256 b551f358cae00da7448d08cc5cbbedc8a8103180e8a31af8e8f78a5f704c78c5 at registration of Amendment A10, 2026-11-22T15:34Z (before any A10 detector was run on a registered seed or hardware pool and before any A10 hardware job)
+EXPERIMENT_PLAN.md sha256 d0e102fcc29a2b21f0f64f76eedf93b5f5b4ae0d4983550ceb70a2cdf1e770a6 after the A10 implementation notes, 2026-11-22T15:48Z (before any A10 run on a registered seed, hardware pool or session)
+EXPERIMENT_PLAN.md sha256 10dabe72b5627c44505dd8c99feab1253f99bd6e9a772f0c6bd8e95ec289ad68 after A10 implementation note 4, 2026-11-22T15:54Z (before any A10 result was read)
+EXPERIMENT_PLAN.md sha256 9d443b773af04a4b6d2f45d1ee652dd5e5df4a31a5b0a37471252bbe718d6bec after A10 note 5 (erratum), 2026-11-22T15:54Z (before any A10 result was read)
+EXPERIMENT_PLAN.md sha256 200d67c2f48072a81513d769e9ed6af2591558b0e4489a6f0f5d1191cab4a3c0 after A10 note 6 (session timing), 2026-11-23T14:00Z (before any A10 hardware job and before any A10 result was read)
+EXPERIMENT_PLAN.md sha256 9715a3c54e031868a65c56130af234cd198ea14be4b23dced2fe3c11917d307f after A10 note 7 (exploratory follow-up of Part 2), 2026-11-23T16:10Z (after the day1 summaries were read, before days 2 and 3)
+EXPERIMENT_PLAN.md sha256 9e84609d6aac0782921d7eb0d6eab2c47dcfed58c0188ab6dda439105c472dbc after A10 note 8 (day2 timing), 2026-11-23T18:30Z (before day2)
+EXPERIMENT_PLAN.md sha256 0617831a4e31b64d99cba41237b0e1f9eefa5717ed944e0daa35f5aab0845ffb after A10 note 9 (descriptive additions), 2026-11-26T16:43Z (after all A10 results were read)
+EXPERIMENT_PLAN.md sha256 32bbe95e35ecdd04b050eacfd61993667afd4a59719f1d62549cf99f6f42b860 after the A10 outcomes section, 2026-11-26T16:50Z

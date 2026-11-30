@@ -1,0 +1,11 @@
+{
+ "grad_maxerr_L1_ent1": 3.978756560329977e-11,
+ "grad_maxerr_L3_ent1": 5.790042230391368e-11,
+ "grad_maxerr_L4_ent1": 7.991848242211441e-11,
+ "grad_maxerr_L1_ent0": 3.384247049265099e-11,
+ "grad_maxerr_L3_ent0": 3.406501599897971e-11,
+ "grad_maxerr_L4_ent0": 4.612241664980754e-11,
+ "pennylane_maxdiff_ent1": 1.3877787807814457e-16,
+ "pennylane_maxdiff_ent0": 3.3306690738754696e-16,
+ "ms_per_train_step_L3_b256": 46.00508689880371
+}

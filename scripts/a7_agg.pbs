@@ -1,0 +1,13 @@
+#!/bin/bash
+# A7 diagnostics (autocorrelation, compute cost) and the master aggregation for the Elsevier revision.
+#   qsub -q workq -l select=1:ncpus=8:mem=30gb:ngpus=0 scripts/a7_agg.pbs      (optional: -v DIAG=1 to (re)run the diagnostics)
+#PBS -N a7_agg
+#PBS -l walltime=02:00:00
+#PBS -j oe
+cd "${PBS_O_WORKDIR:-.}"  # submit from the repository root
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+PY="../qae_env/venv/bin/python -I"
+if [ -n "$DIAG" ] || [ ! -f results/a7/cost.json ]; then $PY scripts/diag_a7.py > logs/a7_diag.log 2>&1; fi
+mkdir -p paper_eswa/tables paper_eswa/figures
+$PY aggregate_paper.py > logs/aggregate_paper.log 2>&1
+echo "aggregate exit $?" >> logs/aggregate_paper.log

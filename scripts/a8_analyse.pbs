@@ -1,0 +1,18 @@
+#!/bin/bash
+# Analyses of Amendments A8 and A9 through PBS (institute HPC manual: every computational job goes through the scheduler).
+# Runs the scripts named in SCRIPTS (separated by +; default all three) and prints their summaries into the job output file.
+#   qsub -W depend=afterany:<id> scripts/a8_analyse.pbs
+#   qsub -v SCRIPTS=analyse_a9 scripts/a8_analyse.pbs
+#PBS -N qae_a8_analyse
+#PBS -l select=1:ncpus=1:mem=8gb:ngpus=0
+#PBS -l walltime=02:00:00
+#PBS -j oe
+cd "${PBS_O_WORKDIR:-.}"
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+PY="../qae_env/venv/bin/python -I"
+SCRIPTS=${SCRIPTS:-analyse_a8+analyse_a9+analyse_a8c}
+for s in ${SCRIPTS//+/ }; do
+  echo "===== $s $(date -u +%FT%TZ)"
+  $PY scripts/$s.py
+done
+echo "===== end $(date -u +%FT%TZ)"

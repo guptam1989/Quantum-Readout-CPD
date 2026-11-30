@@ -1,0 +1,43 @@
+﻿10 units, 30 tasks
+pool ready: 10 workers, 10 tasks (attempt 1)
+data pamap2_B0_seed2_fold0: train windows 1726, val streams 324, test streams 100, change-free test streams 233
+data pamap2_B10_seed1_fold0: train windows 3034, val streams 360, test streams 90, change-free test streams 222
+data pamap2_B0_seed1_fold0: train windows 1600, val streams 360, test streams 90, change-free test streams 222
+data pamap2_B0_seed4_fold0: train windows 1590, val streams 347, test streams 100, change-free test streams 237
+data pamap2_B0_seed3_fold0: train windows 1861, val streams 358, test streams 105, change-free test streams 172
+data pamap2_B0_seed0_fold0: train windows 1885, val streams 288, test streams 100, change-free test streams 237
+data pamap2_B10_seed3_fold0: train windows 3567, val streams 358, test streams 105, change-free test streams 172
+data pamap2_B10_seed2_fold0: train windows 3280, val streams 324, test streams 100, change-free test streams 233
+data pamap2_B10_seed0_fold0: train windows 3649, val streams 288, test streams 100, change-free test streams 237
+data pamap2_B10_seed4_fold0: train windows 3034, val streams 347, test streams 100, change-free test streams 237
+pool ready: 30 workers, 30 tasks (attempt 1)
+done pamap2_B10_seed0_fold0 closed 24s
+done pamap2_B10_seed1_fold0 closed 27s
+done pamap2_B10_seed3_fold0 closed 28s
+done pamap2_B10_seed2_fold0 closed 29s
+done pamap2_B10_seed4_fold0 closed 29s
+done pamap2_B0_seed3_fold0 closed 31s
+done pamap2_B0_seed0_fold0 closed 32s
+done pamap2_B0_seed1_fold0 closed 33s
+done pamap2_B0_seed2_fold0 closed 34s
+done pamap2_B0_seed4_fold0 closed 36s
+done pamap2_B10_seed3_fold0 closed2 38s
+done pamap2_B10_seed0_fold0 closed2 39s
+done pamap2_B10_seed2_fold0 closed2 40s
+done pamap2_B10_seed1_fold0 closed2 42s
+done pamap2_B10_seed4_fold0 closed2 42s
+done pamap2_B0_seed0_fold0 closed2 44s
+done pamap2_B0_seed3_fold0 closed2 44s
+done pamap2_B0_seed2_fold0 closed2 48s
+done pamap2_B0_seed1_fold0 closed2 49s
+done pamap2_B0_seed4_fold0 closed2 49s
+done pamap2_B10_seed2_fold0 qae_l1 357s
+done pamap2_B10_seed0_fold0 qae_l1 369s
+done pamap2_B10_seed4_fold0 qae_l1 372s
+done pamap2_B10_seed1_fold0 qae_l1 383s
+done pamap2_B10_seed3_fold0 qae_l1 399s
+done pamap2_B10_seed2_fold0 qae_l3 695s
+done pamap2_B10_seed0_fold0 qae_l3 735s
+done pamap2_B10_seed4_fold0 qae_l3 764s
+done pamap2_B10_seed1_fold0 qae_l3 777s
+done pamap2_B10_seed3_fold0 qae_l3 785s

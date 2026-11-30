@@ -1,0 +1,10 @@
+Nadeau Bengio Inference for the generalization error Machine Learning 2003
+Holm A simple sequentially rejective multiple test procedure
+Benavoli Corani Mangili Should we really use post-hoc tests based on mean-ranks
+Jensen Jones-Farmer Champ Woodall Effects of parameter estimation on control chart properties: a literature review
+Hawkins Self-starting cusum charts for location and scale
+Hochreiter Schmidhuber Long short-term memory
+Passalis Tefas Kanniainen Gabbouj Iosifidis Deep adaptive input normalization for time series forecasting
+Golyandina Zhigljavsky Singular spectrum analysis for time series
+Kerby The simple difference formula: an approach to teaching nonparametric correlation
+Jones-Farmer Woodall Steiner Champ An overview of phase I analysis for process improvement and monitoring

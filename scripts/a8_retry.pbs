@@ -1,0 +1,36 @@
+#!/bin/bash
+# A8 shards with automatic restart (same pattern as a7_retry.pbs: processes of running jobs were killed from outside on this node).
+# Every shard is re-run until it reports 0 remaining tasks (finished units are kept, see done() in run_a8.py).
+#   qsub -q workq -l select=1:ncpus=8:mem=30gb:ngpus=0 -v TASKS=bsel8 scripts/a8_retry.pbs
+#   qsub ... -v TASKS=qsim8,MODELS=kingston+fez+ideal scripts/a8_retry.pbs
+#PBS -N a8_retry
+#PBS -l walltime=24:00:00
+#PBS -j oe
+cd "${PBS_O_WORKDIR:-.}"
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+PY="../qae_env/venv/bin/python -I"
+TASKS=${TASKS//+/,}; MODELS=${MODELS//+/,}; DATASETS=${DATASETS//+/,}; BACKENDS=${BACKENDS//+/,}
+SD=${SEEDS:-0-19}
+EXTRA=""
+[ -n "$MODELS" ] && EXTRA="$EXTRA --models $MODELS"
+[ -n "$DATASETS" ] && EXTRA="$EXTRA --datasets $DATASETS"
+[ -n "$BACKENDS" ] && EXTRA="$EXTRA --backends $BACKENDS"
+[ -n "$POOLTAG" ] && EXTRA="$EXTRA --pool-tag $POOLTAG"
+TAG=${TASKS//,/_}${BACKENDS:+_${BACKENDS//,/_}}${POOLTAG}
+NS=${NSHARD:-8}
+for j in $(seq 0 $((NS - 1))); do
+  (
+    LOG=logs/a8_${TAG}_${j}of${NS}_retry.log
+    for a in $(seq 1 400); do
+      echo "attempt $a $(date +%T)" >> $LOG
+      TMP=logs/.a8_${TAG}_${j}_attempt.log
+      $PY run_a8.py --tasks $TASKS --seeds $SD --shard $j/$NS $EXTRA > $TMP 2>&1
+      rc=$?
+      cat $TMP >> $LOG
+      echo "exit $rc $(date +%T)" >> $LOG
+      if head -1 $TMP | grep -q ": 0 tasks"; then break; fi
+      sleep 30
+    done
+  ) &
+done
+wait

@@ -1,0 +1,2 @@
+Comparison,n pairs,Mean diff F1 (A-B),Bootstrap 95% CI,Wilcoxon p
+QAE L=3 - AE h=2,200,-0.1827,"[-0.2431, -0.1221]",2.62e-05

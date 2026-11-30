@@ -1,0 +1,254 @@
+﻿
+===== uschad | stream baseline (B=10) | units 5, train windows 3772-5535, val streams 76-456, change-free test streams 958
+| Model | Event F1 [95% CI over seeds] | Precision | Recall | Median delay (s) | FA per 1000 windows (test, before change) | FA per 1000 windows (test, change-free streams) | F1 at matched false alarms | Events |
+|---|---|---|---|---|---|---|---|---|
+| Z-MEWMA multi n=1 | 0.900 [0.831, 0.970] | 0.977 | 0.839 | 5.0 | 0.99 | 5.09 | 0.924 [0.894, 0.953] | 1012 |
+| Z-MEWMA multi n=4 | 0.919 [0.892, 0.946] | 0.950 | 0.891 | 2.5 | 2.32 | 9.19 | 0.942 [0.899, 0.985] | 1012 |
+| Z-MEWMA multi n=16 | 0.915 [0.879, 0.950] | 0.941 | 0.892 | 2.0 | 2.82 | 10.87 | 0.940 [0.888, 0.992] | 1012 |
+| Z-MEWMA multi n=64 | 0.908 [0.876, 0.940] | 0.927 | 0.891 | 2.0 | 3.51 | 13.95 | 0.943 [0.892, 0.993] | 1012 |
+| Z-MEWMA multi n=exact | 0.906 [0.865, 0.947] | 0.927 | 0.888 | 2.0 | 3.51 | 14.92 | 0.944 [0.897, 0.992] | 1012 |
+| Z-MEWMA multi n=1 + readout error | 0.893 [0.835, 0.951] | 0.964 | 0.836 | 4.5 | 1.58 | 5.17 | 0.906 [0.871, 0.942] | 1012 |
+| Z-MEWMA multi n=16 + readout error | 0.919 [0.891, 0.947] | 0.942 | 0.898 | 2.0 | 2.77 | 11.05 | 0.943 [0.893, 0.994] | 1012 |
+| Classical MEWMA multi | 0.911 [0.871, 0.950] | 0.921 | 0.902 | 1.5 | 3.85 | 16.22 | 0.952 [0.913, 0.992] | 1012 |
+| Z-MEWMA r=0.05 n=1 | 0.855 [0.724, 0.987] | 0.994 | 0.759 | 7.5 | 0.25 | 3.79 | 0.850 [0.719, 0.981] | 1012 |
+| Z-MEWMA r=0.05 n=16 | 0.909 [0.837, 0.980] | 0.990 | 0.843 | 6.0 | 0.44 | 4.46 | 0.920 [0.858, 0.982] | 1012 |
+| Z-MEWMA r=0.05 n=exact | 0.913 [0.832, 0.994] | 0.985 | 0.855 | 5.5 | 0.64 | 5.70 | 0.924 [0.855, 0.993] | 1012 |
+| Classical MEWMA r=0.05 | 0.931 [0.879, 0.983] | 0.982 | 0.886 | 4.5 | 0.79 | 6.49 | 0.947 [0.908, 0.985] | 1012 |
+| Z-T2->CUSUM n=1 | 0.396 [0.061, 0.730] | 0.956 | 0.278 | 4.0 | 0.64 | 0.56 | 0.423 [0.124, 0.722] | 1012 |
+| Z-T2->CUSUM n=16 | 0.927 [0.882, 0.973] | 0.971 | 0.889 | 3.5 | 1.33 | 6.90 | 0.942 [0.892, 0.992] | 1012 |
+| Z-T2->CUSUM n=exact | 0.923 [0.869, 0.976] | 0.960 | 0.890 | 3.0 | 1.88 | 8.45 | 0.943 [0.881, 1.005] | 1012 |
+| Classical T2->CUSUM | 0.919 [0.864, 0.974] | 0.952 | 0.890 | 3.0 | 2.22 | 9.22 | 0.950 [0.913, 0.988] | 1012 |
+| Mahalanobis | 0.926 [0.876, 0.975] | 0.958 | 0.897 | 3.5 | 1.98 | 8.68 | 0.947 [0.892, 1.002] | 1012 |
+| Spectral QAE k=3 n=exact | 0.918 [0.864, 0.971] | 0.947 | 0.893 | 2.5 | 2.52 | 11.07 | 0.957 [0.926, 0.987] | 1012 |
+| Spectral QAE k=3 n=16 | 0.919 [0.864, 0.974] | 0.958 | 0.886 | 2.5 | 1.93 | 8.10 | 0.947 [0.919, 0.976] | 1012 |
+| Spectral QAE k=3 n=1 | 0.898 [0.838, 0.958] | 0.981 | 0.830 | 3.5 | 0.79 | 3.23 | 0.891 [0.882, 0.900] | 1012 |
+| AE h=1 | 0.931 [0.892, 0.971] | 0.954 | 0.910 | 3.5 | 2.17 | 8.48 | 0.961 [0.924, 0.999] | 1012 |
+| AE h=2 | 0.925 [0.847, 1.003] | 0.958 | 0.898 | 3.0 | 1.98 | 6.62 | 0.944 [0.892, 0.995] | 1012 |
+| AE large | 0.919 [0.838, 1.000] | 0.986 | 0.866 | 3.0 | 0.59 | 5.50 | 0.936 [0.870, 1.001] | 1012 |
+
+===== uschad | population reference (B=0) | units 5, train windows 2901-3749, val streams 76-456, change-free test streams 958
+| Model | Event F1 [95% CI over seeds] | Precision | Recall | Median delay (s) | FA per 1000 windows (test, before change) | FA per 1000 windows (test, change-free streams) | F1 at matched false alarms | Events |
+|---|---|---|---|---|---|---|---|---|
+| Z-MEWMA multi n=1 | 0.733 [0.657, 0.809] | 0.879 | 0.629 | 5.0 | 2.90 | 4.07 | 0.723 [0.616, 0.829] | 1012 |
+| Z-MEWMA multi n=4 | 0.742 [0.670, 0.815] | 0.786 | 0.688 | 2.5 | 6.23 | 8.17 | 0.775 [0.743, 0.808] | 1012 |
+| Z-MEWMA multi n=16 | 0.759 [0.682, 0.836] | 0.782 | 0.719 | 2.0 | 6.69 | 8.88 | 0.793 [0.762, 0.824] | 1012 |
+| Z-MEWMA multi n=64 | 0.769 [0.669, 0.869] | 0.758 | 0.753 | 2.0 | 8.00 | 11.24 | 0.811 [0.775, 0.846] | 1012 |
+| Z-MEWMA multi n=exact | 0.795 [0.721, 0.868] | 0.814 | 0.763 | 1.5 | 5.80 | 10.58 | 0.815 [0.776, 0.854] | 1012 |
+| Z-MEWMA multi n=1 + readout error | 0.700 [0.561, 0.839] | 0.850 | 0.605 | 5.0 | 3.56 | 5.71 | 0.688 [0.571, 0.806] | 1012 |
+| Z-MEWMA multi n=16 + readout error | 0.756 [0.664, 0.847] | 0.794 | 0.704 | 2.0 | 6.09 | 7.53 | 0.793 [0.763, 0.823] | 1012 |
+| Classical MEWMA multi | 0.788 [0.690, 0.885] | 0.795 | 0.754 | 1.5 | 6.49 | 8.58 | 0.820 [0.787, 0.853] | 1012 |
+| Z-MEWMA r=0.05 n=1 | 0.435 [0.185, 0.684] | 0.940 | 0.307 | 8.5 | 0.66 | 3.68 | 0.299 [0.077, 0.521] | 1012 |
+| Z-MEWMA r=0.05 n=16 | 0.651 [0.352, 0.950] | 0.910 | 0.542 | 6.5 | 1.78 | 6.04 | 0.659 [0.442, 0.876] | 1012 |
+| Z-MEWMA r=0.05 n=exact | 0.680 [0.411, 0.949] | 0.917 | 0.570 | 5.5 | 1.71 | 6.08 | 0.724 [0.617, 0.832] | 1012 |
+| Classical MEWMA r=0.05 | 0.741 [0.609, 0.873] | 0.903 | 0.633 | 5.0 | 2.27 | 6.30 | 0.765 [0.712, 0.818] | 1012 |
+| Z-T2->CUSUM n=1 | 0.614 [0.505, 0.724] | 0.744 | 0.523 | 3.5 | 5.99 | 2.52 | 0.515 [0.138, 0.891] | 1012 |
+| Z-T2->CUSUM n=16 | 0.756 [0.681, 0.831] | 0.805 | 0.703 | 2.5 | 5.67 | 5.44 | 0.787 [0.757, 0.816] | 1012 |
+| Z-T2->CUSUM n=exact | 0.769 [0.691, 0.848] | 0.821 | 0.717 | 2.5 | 5.20 | 3.79 | 0.802 [0.771, 0.833] | 1012 |
+| Classical T2->CUSUM | 0.772 [0.693, 0.852] | 0.819 | 0.720 | 2.5 | 5.30 | 5.18 | 0.809 [0.781, 0.837] | 1012 |
+| Mahalanobis | 0.771 [0.687, 0.855] | 0.839 | 0.708 | 3.0 | 4.51 | 5.81 | 0.803 [0.779, 0.828] | 1012 |
+| Spectral QAE k=3 n=exact | 0.732 [0.617, 0.848] | 0.846 | 0.658 | 3.0 | 3.99 | 10.13 | 0.764 [0.695, 0.833] | 1012 |
+| Spectral QAE k=3 n=16 | 0.737 [0.631, 0.843] | 0.848 | 0.661 | 3.0 | 3.95 | 9.89 | 0.763 [0.678, 0.847] | 1012 |
+| Spectral QAE k=3 n=1 | 0.645 [0.479, 0.810] | 0.896 | 0.518 | 4.8 | 2.01 | 3.27 | 0.564 [0.274, 0.855] | 1012 |
+| AE h=1 | 0.736 [0.589, 0.883] | 0.656 | 0.741 | 3.5 | 12.94 | 5.83 | 0.768 [0.724, 0.812] | 1012 |
+| AE h=2 | 0.696 [0.595, 0.798] | 0.705 | 0.672 | 3.5 | 9.35 | 10.32 | 0.737 [0.668, 0.807] | 1012 |
+| AE large | 0.662 [0.479, 0.846] | 0.730 | 0.630 | 4.0 | 7.77 | 13.67 | 0.646 [0.285, 1.008] | 1012 |
+
+| Test | Reference | Calibration | A | B | F1 diff (A-B) | 95% CI | p | Units | Criterion | Outcome |
+|---|---|---|---|---|---|---|---|---|---|---|
+| P2 | stream baseline (B=10) | validation | Z-MEWMA multi n=16 | Classical MEWMA multi | +0.004 | [-0.007, +0.015] | 4.1e-01 | 55 seed x activity cells | lower CI bound > -0.02 | SUPPORTED |
+| P3 | stream baseline (B=10) | validation | Z-MEWMA multi n=1 | Z-T2->CUSUM n=1 | +0.555 | [+0.464, +0.645] | 5.9e-10 | 55 seed x activity cells | mean > 0.10 and lower CI bound > 0 | SUPPORTED |
+| P5 | stream baseline (B=10) | validation | Z-MEWMA multi n=16 | Classical T2->CUSUM | -0.002 | [-0.019, +0.016] | 6.6e-01 | 55 seed x activity cells | lower CI bound > -0.02 | SUPPORTED |
+| readout error, 16 shots | stream baseline (B=10) | validation | Z-MEWMA multi n=16 + readout error | Z-MEWMA multi n=16 | +0.007 | [-0.000, +0.014] | 1.1e-01 | 55 seed x activity cells | reported | - |
+| readout error, 1 shot | stream baseline (B=10) | validation | Z-MEWMA multi n=1 + readout error | Z-MEWMA multi n=1 | -0.004 | [-0.022, +0.013] | 6.0e-01 | 55 seed x activity cells | reported | - |
+| multi-rate vs r=0.05, 16 shots | stream baseline (B=10) | validation | Z-MEWMA multi n=16 | Z-MEWMA r=0.05 n=16 | +0.017 | [-0.009, +0.045] | 4.8e-01 | 55 seed x activity cells | reported | - |
+| classical chart vs per-window score | stream baseline (B=10) | validation | Classical MEWMA multi | Classical T2->CUSUM | -0.006 | [-0.021, +0.009] | 4.8e-01 | 55 seed x activity cells | reported | - |
+| P2 | stream baseline (B=10) | matched false alarms (test subjects) | Z-MEWMA multi n=16 | Classical MEWMA multi | -0.018 | [-0.031, -0.006] | 8.1e-03 | 55 seed x activity cells | lower CI bound > -0.02 | NOT SUPPORTED (secondary) |
+| P3 | stream baseline (B=10) | matched false alarms (test subjects) | Z-MEWMA multi n=1 | Z-T2->CUSUM n=1 | +0.572 | [+0.473, +0.671] | 8.2e-10 | 55 seed x activity cells | mean > 0.10 and lower CI bound > 0 | SUPPORTED (secondary) |
+| P5 | stream baseline (B=10) | matched false alarms (test subjects) | Z-MEWMA multi n=16 | Classical T2->CUSUM | -0.016 | [-0.030, -0.001] | 5.4e-02 | 55 seed x activity cells | lower CI bound > -0.02 | NOT SUPPORTED (secondary) |
+| readout error, 16 shots | stream baseline (B=10) | matched false alarms (test subjects) | Z-MEWMA multi n=16 + readout error | Z-MEWMA multi n=16 | +0.004 | [-0.004, +0.012] | 4.1e-01 | 55 seed x activity cells | reported | - |
+| readout error, 1 shot | stream baseline (B=10) | matched false alarms (test subjects) | Z-MEWMA multi n=1 + readout error | Z-MEWMA multi n=1 | -0.022 | [-0.038, -0.006] | 7.0e-03 | 55 seed x activity cells | reported | - |
+| multi-rate vs r=0.05, 16 shots | stream baseline (B=10) | matched false alarms (test subjects) | Z-MEWMA multi n=16 | Z-MEWMA r=0.05 n=16 | +0.040 | [+0.016, +0.069] | 7.8e-04 | 55 seed x activity cells | reported | - |
+| classical chart vs per-window score | stream baseline (B=10) | matched false alarms (test subjects) | Classical MEWMA multi | Classical T2->CUSUM | +0.002 | [-0.012, +0.016] | 7.3e-01 | 55 seed x activity cells | reported | - |
+| P2 | population reference (B=0) | validation | Z-MEWMA multi n=16 | Classical MEWMA multi | -0.042 | [-0.072, -0.015] | 2.0e-03 | 55 seed x activity cells | lower CI bound > -0.02 | NOT SUPPORTED (secondary) |
+| P3 | population reference (B=0) | validation | Z-MEWMA multi n=1 | Z-T2->CUSUM n=1 | +0.123 | [+0.047, +0.201] | 5.8e-03 | 55 seed x activity cells | mean > 0.10 and lower CI bound > 0 | SUPPORTED (secondary) |
+| P5 | population reference (B=0) | validation | Z-MEWMA multi n=16 | Classical T2->CUSUM | -0.002 | [-0.031, +0.029] | 5.0e-01 | 55 seed x activity cells | lower CI bound > -0.02 | NOT SUPPORTED (secondary) |
+| readout error, 16 shots | population reference (B=0) | validation | Z-MEWMA multi n=16 + readout error | Z-MEWMA multi n=16 | -0.011 | [-0.034, +0.009] | 8.5e-01 | 55 seed x activity cells | reported | - |
+| readout error, 1 shot | population reference (B=0) | validation | Z-MEWMA multi n=1 + readout error | Z-MEWMA multi n=1 | -0.022 | [-0.051, +0.006] | 4.9e-02 | 55 seed x activity cells | reported | - |
+| multi-rate vs r=0.05, 16 shots | population reference (B=0) | validation | Z-MEWMA multi n=16 | Z-MEWMA r=0.05 n=16 | +0.115 | [+0.049, +0.191] | 1.2e-02 | 55 seed x activity cells | reported | - |
+| classical chart vs per-window score | population reference (B=0) | validation | Classical MEWMA multi | Classical T2->CUSUM | +0.041 | [+0.009, +0.078] | 1.8e-01 | 55 seed x activity cells | reported | - |
+| P2 | population reference (B=0) | matched false alarms (test subjects) | Z-MEWMA multi n=16 | Classical MEWMA multi | -0.050 | [-0.080, -0.025] | 2.0e-04 | 55 seed x activity cells | lower CI bound > -0.02 | NOT SUPPORTED (secondary) |
+| P3 | population reference (B=0) | matched false alarms (test subjects) | Z-MEWMA multi n=1 | Z-T2->CUSUM n=1 | +0.188 | [+0.090, +0.292] | 7.9e-03 | 55 seed x activity cells | mean > 0.10 and lower CI bound > 0 | SUPPORTED (secondary) |
+| P5 | population reference (B=0) | matched false alarms (test subjects) | Z-MEWMA multi n=16 | Classical T2->CUSUM | -0.034 | [-0.060, -0.010] | 2.6e-02 | 55 seed x activity cells | lower CI bound > -0.02 | NOT SUPPORTED (secondary) |
+| readout error, 16 shots | population reference (B=0) | matched false alarms (test subjects) | Z-MEWMA multi n=16 + readout error | Z-MEWMA multi n=16 | +0.005 | [-0.004, +0.014] | 3.3e-01 | 55 seed x activity cells | reported | - |
+| readout error, 1 shot | population reference (B=0) | matched false alarms (test subjects) | Z-MEWMA multi n=1 + readout error | Z-MEWMA multi n=1 | -0.032 | [-0.063, -0.004] | 4.0e-02 | 55 seed x activity cells | reported | - |
+| multi-rate vs r=0.05, 16 shots | population reference (B=0) | matched false alarms (test subjects) | Z-MEWMA multi n=16 | Z-MEWMA r=0.05 n=16 | +0.138 | [+0.082, +0.202] | 4.2e-06 | 55 seed x activity cells | reported | - |
+| classical chart vs per-window score | population reference (B=0) | matched false alarms (test subjects) | Classical MEWMA multi | Classical T2->CUSUM | +0.017 | [-0.000, +0.034] | 8.9e-02 | 55 seed x activity cells | reported | - |
+| P4 | stream baseline vs population reference | validation | Z-MEWMA multi n=16 (B=10) | Z-MEWMA multi n=16 (B=0) | +0.229 | [+0.163, +0.299] | 1.8e-07 | 55 seed x activity cells | lower CI bound > 0 | SUPPORTED |
+| baseline effect | stream baseline vs population reference | validation | Z-MEWMA multi n=1 (B=10) | Z-MEWMA multi n=1 (B=0) | +0.247 | [+0.178, +0.327] | 1.7e-08 | 55 seed x activity cells | reported | - |
+| baseline effect | stream baseline vs population reference | validation | Classical MEWMA multi (B=10) | Classical MEWMA multi (B=0) | +0.182 | [+0.120, +0.247] | 2.5e-06 | 55 seed x activity cells | reported | - |
+| baseline effect | stream baseline vs population reference | validation | Classical T2->CUSUM (B=10) | Classical T2->CUSUM (B=0) | +0.229 | [+0.151, +0.313] | 6.8e-07 | 55 seed x activity cells | reported | - |
+| P4 | stream baseline vs population reference | matched false alarms (test subjects) | Z-MEWMA multi n=16 (B=10) | Z-MEWMA multi n=16 (B=0) | +0.264 | [+0.179, +0.356] | 6.5e-07 | 55 seed x activity cells | lower CI bound > 0 | SUPPORTED (secondary) |
+| baseline effect | stream baseline vs population reference | matched false alarms (test subjects) | Z-MEWMA multi n=1 (B=10) | Z-MEWMA multi n=1 (B=0) | +0.302 | [+0.224, +0.384] | 2.4e-09 | 55 seed x activity cells | reported | - |
+| baseline effect | stream baseline vs population reference | matched false alarms (test subjects) | Classical MEWMA multi (B=10) | Classical MEWMA multi (B=0) | +0.232 | [+0.155, +0.314] | 1.2e-06 | 55 seed x activity cells | reported | - |
+| baseline effect | stream baseline vs population reference | matched false alarms (test subjects) | Classical T2->CUSUM (B=10) | Classical T2->CUSUM (B=0) | +0.246 | [+0.167, +0.332] | 1.9e-06 | 55 seed x activity cells | reported | - |
+
+| Reference | Features | r=0.05 | r=0.1 | r=0.2 | r=0.4 | r=0.7 | r=1.0 | multi-rate |
+|---|---|---|---|---|---|---|---|---|
+| stream baseline (B=10) | Classical (exact angles) | 0.931 | 0.937 | 0.915 | 0.880 | 0.852 | 0.827 | 0.911 |
+| stream baseline (B=10) | Signed readout, 1 shot | 0.855 | 0.915 | 0.910 | 0.897 | 0.824 | 0.000 | 0.900 |
+| stream baseline (B=10) | Signed readout, 16 shots | 0.909 | 0.941 | 0.922 | 0.892 | 0.864 | 0.837 | 0.915 |
+| stream baseline (B=10) | Signed readout, exact | 0.913 | 0.930 | 0.917 | 0.882 | 0.851 | 0.820 | 0.906 |
+| population reference (B=0) | Classical (exact angles) | 0.741 | 0.772 | 0.771 | 0.758 | 0.785 | 0.777 | 0.788 |
+| population reference (B=0) | Signed readout, 1 shot | 0.435 | 0.682 | 0.726 | 0.716 | 0.665 | 0.235 | 0.733 |
+| population reference (B=0) | Signed readout, 16 shots | 0.651 | 0.744 | 0.747 | 0.746 | 0.753 | 0.756 | 0.759 |
+| population reference (B=0) | Signed readout, exact | 0.680 | 0.759 | 0.766 | 0.743 | 0.766 | 0.773 | 0.795 |
+
+| Reference | Score | k=0.25 | k=0.5 | k=1.0 | k=2.0 |
+|---|---|---|---|---|---|
+| stream baseline (B=10) | Classical T2->CUSUM | 0.924 | 0.919 | 0.918 | 0.896 |
+| population reference (B=0) | Classical T2->CUSUM | 0.776 | 0.772 | 0.767 | 0.785 |
+
+| Condition | Events | Z-MEWMA multi n=1 | Z-MEWMA multi n=16 | Classical MEWMA multi | Classical T2->CUSUM | AE h=1 |
+|---|---|---|---|---|---|---|
+| elevator-down | 100 | 1.00 | 0.98 | 0.97 | 0.99 | 0.99 |
+| elevator-up | 100 | 0.99 | 0.98 | 0.96 | 0.96 | 0.98 |
+| jump | 82 | 0.94 | 0.96 | 0.99 | 1.00 | 0.99 |
+| run | 96 | 0.97 | 0.99 | 0.98 | 0.99 | 0.98 |
+| sit | 100 | 0.99 | 0.98 | 0.99 | 0.99 | 0.99 |
+| sleep | 100 | 1.00 | 0.96 | 0.94 | 0.98 | 0.99 |
+| stand | 100 | 0.96 | 0.97 | 0.97 | 0.99 | 0.98 |
+| walk-downstairs | 65 | 0.84 | 0.95 | 0.94 | 0.94 | 0.97 |
+| walk-left | 100 | 0.71 | 0.72 | 0.74 | 0.71 | 0.79 |
+| walk-right | 100 | 0.60 | 0.65 | 0.64 | 0.60 | 0.64 |
+| walk-upstairs | 69 | 0.70 | 0.84 | 0.85 | 0.88 | 0.90 |
+
+===== afdb | stream baseline (B=40) | units 25, train windows 8463-8736, val streams 131-239, change-free test streams 2794
+RR windows filled from an earlier window: 6283 of 1364627 (0.46%)
+| Model | Event F1, pooled [95% CI over records] | Precision | Recall | Median delay (s) | FA per 1000 windows (test, before change) | FA per 1000 windows (test, change-free streams) | F1 at matched false alarms | Events |
+|---|---|---|---|---|---|---|---|---|
+| Z-MEWMA multi n=1 | 0.506 [0.392, 0.660] | 0.756 | 0.381 | 45.0 | 2.04 | 1.09 | 0.535 [0.416, 0.686] | 155 |
+| Z-MEWMA multi n=4 | 0.453 [0.371, 0.584] | 0.625 | 0.355 | 40.0 | 3.55 | 1.15 | 0.502 [0.399, 0.638] | 155 |
+| Z-MEWMA multi n=16 | 0.291 [0.171, 0.541] | 0.274 | 0.310 | 40.0 | 13.66 | 1.49 | 0.297 [0.162, 0.543] | 155 |
+| Z-MEWMA multi n=64 | 0.246 [0.142, 0.500] | 0.222 | 0.277 | 37.5 | 16.24 | 1.83 | 0.243 [0.120, 0.539] | 155 |
+| Z-MEWMA multi n=exact | 0.205 [0.124, 0.440] | 0.187 | 0.226 | 35.0 | 16.34 | 2.18 | 0.240 [0.116, 0.531] | 155 |
+| Z-MEWMA multi n=1 + readout error | 0.528 [0.431, 0.650] | 0.803 | 0.394 | 47.5 | 1.61 | 1.00 | 0.586 [0.499, 0.689] | 155 |
+| Z-MEWMA multi n=16 + readout error | 0.299 [0.178, 0.538] | 0.296 | 0.303 | 37.5 | 12.04 | 1.51 | 0.332 [0.206, 0.558] | 155 |
+| Classical MEWMA multi | 0.204 [0.123, 0.439] | 0.186 | 0.226 | 35.0 | 16.45 | 2.17 | 0.215 [0.101, 0.544] | 155 |
+| Z-MEWMA r=0.05 n=1 | 0.531 [0.419, 0.684] | 0.845 | 0.387 | 57.5 | 1.18 | 1.05 | 0.534 [0.408, 0.678] | 155 |
+| Z-MEWMA r=0.05 n=16 | 0.522 [0.408, 0.674] | 0.800 | 0.387 | 48.8 | 1.61 | 0.96 | 0.567 [0.431, 0.722] | 155 |
+| Z-MEWMA r=0.05 n=exact | 0.382 [0.271, 0.542] | 0.614 | 0.277 | 45.0 | 2.90 | 0.83 | 0.496 [0.365, 0.674] | 155 |
+| Classical MEWMA r=0.05 | 0.383 [0.269, 0.547] | 0.587 | 0.284 | 50.0 | 3.33 | 0.83 | 0.507 [0.357, 0.719] | 155 |
+| Z-T2->CUSUM n=1 | 0.371 [0.257, 0.475] | 0.621 | 0.265 | 45.0 | 2.69 | 1.23 | 0.323 [0.238, 0.426] | 155 |
+| Z-T2->CUSUM n=16 | 0.435 [0.316, 0.604] | 0.561 | 0.355 | 40.0 | 4.62 | 1.09 | 0.449 [0.337, 0.592] | 155 |
+| Z-T2->CUSUM n=exact | 0.266 [0.177, 0.479] | 0.290 | 0.245 | 36.2 | 10.00 | 1.03 | 0.273 [0.142, 0.571] | 155 |
+| Classical T2->CUSUM | 0.246 [0.159, 0.472] | 0.247 | 0.245 | 40.0 | 12.47 | 1.03 | 0.244 [0.126, 0.547] | 155 |
+| Mahalanobis | 0.324 [0.218, 0.524] | 0.418 | 0.265 | 40.0 | 6.13 | 0.92 | 0.343 [0.191, 0.593] | 155 |
+| Spectral QAE k=3 n=exact | 0.339 [0.245, 0.488] | 0.434 | 0.277 | 40.0 | 6.02 | 1.16 | 0.382 [0.257, 0.577] | 155 |
+| Spectral QAE k=3 n=16 | 0.349 [0.258, 0.509] | 0.437 | 0.290 | 35.0 | 6.24 | 1.15 | 0.361 [0.240, 0.575] | 155 |
+| Spectral QAE k=3 n=1 | 0.335 [0.254, 0.468] | 0.438 | 0.271 | 30.0 | 5.81 | 1.08 | 0.400 [0.306, 0.531] | 155 |
+| AE h=1 | 0.516 [0.403, 0.678] | 0.688 | 0.413 | 46.2 | 3.12 | 1.01 | 0.519 [0.406, 0.681] | 155 |
+| AE h=2 | 0.477 [0.361, 0.659] | 0.659 | 0.374 | 47.5 | 3.23 | 1.13 | 0.447 [0.337, 0.596] | 155 |
+| AE large | 0.283 [0.209, 0.364] | 0.380 | 0.226 | 40.0 | 6.13 | 1.24 | 0.342 [0.210, 0.542] | 155 |
+
+===== afdb | population reference (B=0) | units 25, train windows 12183-12576, val streams 131-239, change-free test streams 2794
+RR windows filled from an earlier window: 6283 of 1364627 (0.46%)
+| Model | Event F1, pooled [95% CI over records] | Precision | Recall | Median delay (s) | FA per 1000 windows (test, before change) | FA per 1000 windows (test, change-free streams) | F1 at matched false alarms | Events |
+|---|---|---|---|---|---|---|---|---|
+| Z-MEWMA multi n=1 | 0.282 [0.208, 0.387] | 0.360 | 0.232 | 43.8 | 4.13 | 1.86 | 0.384 [0.234, 0.500] | 155 |
+| Z-MEWMA multi n=4 | 0.168 [0.063, 0.286] | 0.183 | 0.155 | 37.5 | 6.90 | 1.97 | 0.230 [0.059, 0.434] | 155 |
+| Z-MEWMA multi n=16 | 0.107 [0.016, 0.226] | 0.099 | 0.116 | 23.8 | 10.52 | 1.81 | 0.147 [0.022, 0.337] | 155 |
+| Z-MEWMA multi n=64 | 0.108 [0.023, 0.234] | 0.096 | 0.123 | 25.0 | 11.55 | 1.83 | 0.132 [0.019, 0.328] | 155 |
+| Z-MEWMA multi n=exact | 0.084 [0.017, 0.197] | 0.075 | 0.097 | 30.0 | 12.00 | 1.75 | 0.129 [0.024, 0.317] | 155 |
+| Z-MEWMA multi n=1 + readout error | 0.297 [0.176, 0.403] | 0.361 | 0.252 | 50.0 | 4.45 | 1.66 | 0.367 [0.195, 0.493] | 155 |
+| Z-MEWMA multi n=16 + readout error | 0.108 [0.028, 0.220] | 0.101 | 0.116 | 23.8 | 10.39 | 1.85 | 0.152 [0.023, 0.341] | 155 |
+| Classical MEWMA multi | 0.082 [0.016, 0.198] | 0.071 | 0.097 | 20.0 | 12.71 | 1.91 | 0.130 [0.018, 0.341] | 155 |
+| Z-MEWMA r=0.05 n=1 | 0.318 [0.189, 0.400] | 0.474 | 0.239 | 45.0 | 2.65 | 1.51 | 0.335 [0.171, 0.468] | 155 |
+| Z-MEWMA r=0.05 n=16 | 0.266 [0.119, 0.367] | 0.355 | 0.213 | 50.0 | 3.87 | 1.65 | 0.287 [0.082, 0.449] | 155 |
+| Z-MEWMA r=0.05 n=exact | 0.185 [0.077, 0.296] | 0.231 | 0.155 | 33.8 | 5.16 | 1.38 | 0.260 [0.096, 0.423] | 155 |
+| Classical MEWMA r=0.05 | 0.165 [0.060, 0.276] | 0.196 | 0.142 | 36.2 | 5.81 | 1.36 | 0.239 [0.089, 0.410] | 155 |
+| Z-T2->CUSUM n=1 | 0.310 [0.237, 0.396] | 0.388 | 0.258 | 46.2 | 4.06 | 2.45 | 0.388 [0.278, 0.505] | 155 |
+| Z-T2->CUSUM n=16 | 0.232 [0.119, 0.341] | 0.256 | 0.213 | 42.5 | 6.19 | 1.80 | 0.252 [0.081, 0.411] | 155 |
+| Z-T2->CUSUM n=exact | 0.108 [0.045, 0.230] | 0.113 | 0.103 | 43.8 | 8.13 | 1.14 | 0.095 [0.026, 0.230] | 155 |
+| Classical T2->CUSUM | 0.090 [0.042, 0.190] | 0.090 | 0.090 | 40.0 | 9.16 | 1.21 | 0.105 [0.033, 0.256] | 155 |
+| Mahalanobis | 0.158 [0.061, 0.289] | 0.179 | 0.142 | 47.5 | 6.52 | 1.36 | 0.176 [0.082, 0.304] | 155 |
+| Spectral QAE k=3 n=exact | 0.170 [0.059, 0.320] | 0.188 | 0.155 | 40.0 | 6.71 | 1.67 | 0.235 [0.075, 0.444] | 155 |
+| Spectral QAE k=3 n=16 | 0.175 [0.069, 0.323] | 0.192 | 0.161 | 35.0 | 6.77 | 1.67 | 0.246 [0.080, 0.450] | 155 |
+| Spectral QAE k=3 n=1 | 0.190 [0.059, 0.326] | 0.245 | 0.155 | 37.5 | 4.77 | 1.25 | 0.214 [0.069, 0.351] | 155 |
+| AE h=1 | 0.310 [0.177, 0.410] | 0.352 | 0.277 | 52.5 | 5.10 | 1.69 | 0.294 [0.165, 0.410] | 155 |
+| AE h=2 | 0.221 [0.125, 0.326] | 0.248 | 0.200 | 45.0 | 6.06 | 2.00 | 0.281 [0.157, 0.405] | 155 |
+| AE large | 0.131 [0.041, 0.252] | 0.140 | 0.123 | 27.5 | 7.55 | 2.01 | 0.149 [0.039, 0.264] | 155 |
+
+| Test | Reference | Calibration | A | B | F1 diff (A-B) | 95% CI | p | Units | Criterion | Outcome |
+|---|---|---|---|---|---|---|---|---|---|---|
+| P2 | stream baseline (B=40) | validation | Z-MEWMA multi n=16 | Classical MEWMA multi | +0.087 | [+0.039, +0.139] | 0.0e+00 | 15 records | lower CI bound > -0.02 | SUPPORTED |
+| P3 | stream baseline (B=40) | validation | Z-MEWMA multi n=1 | Z-T2->CUSUM n=1 | +0.135 | [+0.002, +0.297] | 4.7e-02 | 15 records | mean > 0.10 and lower CI bound > 0 | SUPPORTED |
+| P5 | stream baseline (B=40) | validation | Z-MEWMA multi n=16 | Classical T2->CUSUM | +0.045 | [-0.002, +0.114] | 6.4e-02 | 15 records | lower CI bound > -0.02 | SUPPORTED |
+| readout error, 16 shots | stream baseline (B=40) | validation | Z-MEWMA multi n=16 + readout error | Z-MEWMA multi n=16 | +0.008 | [-0.042, +0.037] | 7.6e-01 | 15 records | reported | - |
+| readout error, 1 shot | stream baseline (B=40) | validation | Z-MEWMA multi n=1 + readout error | Z-MEWMA multi n=1 | +0.022 | [-0.054, +0.074] | 5.5e-01 | 15 records | reported | - |
+| multi-rate vs r=0.05, 16 shots | stream baseline (B=40) | validation | Z-MEWMA multi n=16 | Z-MEWMA r=0.05 n=16 | -0.231 | [-0.415, -0.041] | 5.2e-03 | 15 records | reported | - |
+| classical chart vs per-window score | stream baseline (B=40) | validation | Classical MEWMA multi | Classical T2->CUSUM | -0.042 | [-0.068, -0.005] | 3.6e-02 | 15 records | reported | - |
+| P2 | stream baseline (B=40) | matched false alarms (test subjects) | Z-MEWMA multi n=16 | Classical MEWMA multi | +0.082 | [-0.016, +0.103] | 1.4e-01 | 15 records | lower CI bound > -0.02 | SUPPORTED (secondary) |
+| P3 | stream baseline (B=40) | matched false alarms (test subjects) | Z-MEWMA multi n=1 | Z-T2->CUSUM n=1 | +0.212 | [+0.098, +0.359] | 8.0e-04 | 15 records | mean > 0.10 and lower CI bound > 0 | SUPPORTED (secondary) |
+| P5 | stream baseline (B=40) | matched false alarms (test subjects) | Z-MEWMA multi n=16 | Classical T2->CUSUM | +0.052 | [-0.054, +0.087] | 3.9e-01 | 15 records | lower CI bound > -0.02 | NOT SUPPORTED (secondary) |
+| readout error, 16 shots | stream baseline (B=40) | matched false alarms (test subjects) | Z-MEWMA multi n=16 + readout error | Z-MEWMA multi n=16 | +0.036 | [-0.003, +0.060] | 6.9e-02 | 15 records | reported | - |
+| readout error, 1 shot | stream baseline (B=40) | matched false alarms (test subjects) | Z-MEWMA multi n=1 + readout error | Z-MEWMA multi n=1 | +0.051 | [-0.018, +0.108] | 1.6e-01 | 15 records | reported | - |
+| multi-rate vs r=0.05, 16 shots | stream baseline (B=40) | matched false alarms (test subjects) | Z-MEWMA multi n=16 | Z-MEWMA r=0.05 n=16 | -0.270 | [-0.438, -0.098] | 0.0e+00 | 15 records | reported | - |
+| classical chart vs per-window score | stream baseline (B=40) | matched false alarms (test subjects) | Classical MEWMA multi | Classical T2->CUSUM | -0.030 | [-0.062, +0.019] | 1.7e-01 | 15 records | reported | - |
+| P2 | population reference (B=0) | validation | Z-MEWMA multi n=16 | Classical MEWMA multi | +0.025 | [-0.025, +0.047] | 2.9e-01 | 15 records | lower CI bound > -0.02 | NOT SUPPORTED (secondary) |
+| P3 | population reference (B=0) | validation | Z-MEWMA multi n=1 | Z-T2->CUSUM n=1 | -0.028 | [-0.108, +0.065] | 4.8e-01 | 15 records | mean > 0.10 and lower CI bound > 0 | NOT SUPPORTED (secondary) |
+| P5 | population reference (B=0) | validation | Z-MEWMA multi n=16 | Classical T2->CUSUM | +0.017 | [-0.064, +0.079] | 7.5e-01 | 15 records | lower CI bound > -0.02 | NOT SUPPORTED (secondary) |
+| readout error, 16 shots | population reference (B=0) | validation | Z-MEWMA multi n=16 + readout error | Z-MEWMA multi n=16 | +0.001 | [-0.036, +0.056] | 8.6e-01 | 15 records | reported | - |
+| readout error, 1 shot | population reference (B=0) | validation | Z-MEWMA multi n=1 + readout error | Z-MEWMA multi n=1 | +0.014 | [-0.062, +0.073] | 7.8e-01 | 15 records | reported | - |
+| multi-rate vs r=0.05, 16 shots | population reference (B=0) | validation | Z-MEWMA multi n=16 | Z-MEWMA r=0.05 n=16 | -0.159 | [-0.209, -0.090] | 0.0e+00 | 15 records | reported | - |
+| classical chart vs per-window score | population reference (B=0) | validation | Classical MEWMA multi | Classical T2->CUSUM | -0.008 | [-0.048, +0.047] | 7.6e-01 | 15 records | reported | - |
+| P2 | population reference (B=0) | matched false alarms (test subjects) | Z-MEWMA multi n=16 | Classical MEWMA multi | +0.017 | [-0.046, +0.041] | 6.0e-01 | 15 records | lower CI bound > -0.02 | NOT SUPPORTED (secondary) |
+| P3 | population reference (B=0) | matched false alarms (test subjects) | Z-MEWMA multi n=1 | Z-T2->CUSUM n=1 | -0.004 | [-0.179, +0.111] | 9.2e-01 | 15 records | mean > 0.10 and lower CI bound > 0 | NOT SUPPORTED (secondary) |
+| P5 | population reference (B=0) | matched false alarms (test subjects) | Z-MEWMA multi n=16 | Classical T2->CUSUM | +0.042 | [-0.087, +0.128] | 5.6e-01 | 15 records | lower CI bound > -0.02 | NOT SUPPORTED (secondary) |
+| readout error, 16 shots | population reference (B=0) | matched false alarms (test subjects) | Z-MEWMA multi n=16 + readout error | Z-MEWMA multi n=16 | +0.005 | [-0.020, +0.025] | 6.4e-01 | 15 records | reported | - |
+| readout error, 1 shot | population reference (B=0) | matched false alarms (test subjects) | Z-MEWMA multi n=1 + readout error | Z-MEWMA multi n=1 | -0.017 | [-0.141, +0.063] | 7.1e-01 | 15 records | reported | - |
+| multi-rate vs r=0.05, 16 shots | population reference (B=0) | matched false alarms (test subjects) | Z-MEWMA multi n=16 | Z-MEWMA r=0.05 n=16 | -0.140 | [-0.199, -0.028] | 1.3e-02 | 15 records | reported | - |
+| classical chart vs per-window score | population reference (B=0) | matched false alarms (test subjects) | Classical MEWMA multi | Classical T2->CUSUM | +0.025 | [-0.079, +0.132] | 6.6e-01 | 15 records | reported | - |
+| P4 | stream baseline vs population reference | validation | Z-MEWMA multi n=16 (B=40) | Z-MEWMA multi n=16 (B=0) | +0.184 | [+0.077, +0.445] | 0.0e+00 | 15 records | lower CI bound > 0 | SUPPORTED |
+| baseline effect | stream baseline vs population reference | validation | Z-MEWMA multi n=1 (B=40) | Z-MEWMA multi n=1 (B=0) | +0.224 | [+0.090, +0.377] | 0.0e+00 | 15 records | reported | - |
+| baseline effect | stream baseline vs population reference | validation | Classical MEWMA multi (B=40) | Classical MEWMA multi (B=0) | +0.122 | [+0.014, +0.326] | 2.8e-02 | 15 records | reported | - |
+| baseline effect | stream baseline vs population reference | validation | Classical T2->CUSUM (B=40) | Classical T2->CUSUM (B=0) | +0.156 | [+0.066, +0.350] | 8.0e-04 | 15 records | reported | - |
+| P4 | stream baseline vs population reference | matched false alarms (test subjects) | Z-MEWMA multi n=16 (B=40) | Z-MEWMA multi n=16 (B=0) | +0.149 | [-0.003, +0.406] | 5.4e-02 | 15 records | lower CI bound > 0 | NOT SUPPORTED (secondary) |
+| baseline effect | stream baseline vs population reference | matched false alarms (test subjects) | Z-MEWMA multi n=1 (B=40) | Z-MEWMA multi n=1 (B=0) | +0.151 | [-0.064, +0.414] | 1.9e-01 | 15 records | reported | - |
+| baseline effect | stream baseline vs population reference | matched false alarms (test subjects) | Classical MEWMA multi (B=40) | Classical MEWMA multi (B=0) | +0.085 | [-0.055, +0.404] | 2.2e-01 | 15 records | reported | - |
+| baseline effect | stream baseline vs population reference | matched false alarms (test subjects) | Classical T2->CUSUM (B=40) | Classical T2->CUSUM (B=0) | +0.140 | [+0.051, +0.392] | 1.2e-03 | 15 records | reported | - |
+
+| Reference | Features | r=0.05 | r=0.1 | r=0.2 | r=0.4 | r=0.7 | r=1.0 | multi-rate |
+|---|---|---|---|---|---|---|---|---|
+| stream baseline (B=40) | Classical (exact angles) | 0.383 | 0.328 | 0.229 | 0.153 | 0.112 | 0.072 | 0.204 |
+| stream baseline (B=40) | Signed readout, 1 shot | 0.531 | 0.605 | 0.598 | 0.504 | 0.409 | 0.000 | 0.506 |
+| stream baseline (B=40) | Signed readout, 16 shots | 0.522 | 0.533 | 0.453 | 0.293 | 0.174 | 0.103 | 0.291 |
+| stream baseline (B=40) | Signed readout, exact | 0.382 | 0.349 | 0.278 | 0.171 | 0.132 | 0.075 | 0.205 |
+| population reference (B=0) | Classical (exact angles) | 0.165 | 0.112 | 0.065 | 0.061 | 0.027 | 0.018 | 0.082 |
+| population reference (B=0) | Signed readout, 1 shot | 0.318 | 0.372 | 0.333 | 0.257 | 0.183 | 0.105 | 0.282 |
+| population reference (B=0) | Signed readout, 16 shots | 0.266 | 0.244 | 0.139 | 0.072 | 0.047 | 0.035 | 0.107 |
+| population reference (B=0) | Signed readout, exact | 0.185 | 0.125 | 0.087 | 0.061 | 0.043 | 0.024 | 0.084 |
+
+| Reference | Score | k=0.25 | k=0.5 | k=1.0 | k=2.0 |
+|---|---|---|---|---|---|
+| stream baseline (B=40) | Classical T2->CUSUM | 0.251 | 0.246 | 0.227 | 0.204 |
+| population reference (B=0) | Classical T2->CUSUM | 0.080 | 0.090 | 0.082 | 0.079 |
+
+| Condition | Events | Z-MEWMA multi n=1 | Z-MEWMA multi n=16 | Classical MEWMA multi | Classical T2->CUSUM | AE h=1 |
+|---|---|---|---|---|---|---|
+| 04043 | 45 | 0.32 | 0.28 | 0.12 | 0.16 | 0.42 |
+| 04048 | 10 | 0.75 | 0.82 | 0.75 | 0.75 | 0.82 |
+| 04126 | 10 | 0.90 | 0.82 | 0.67 | 0.57 | 0.89 |
+| 04746 | 5 | 0.75 | 0.75 | 0.75 | 0.75 | 0.89 |
+| 04908 | 20 | 0.46 | 0.18 | 0.10 | 0.10 | 0.26 |
+| 04936 | 5 | 0.75 | 0.33 | 0.33 | 0.33 | 0.57 |
+| 05121 | 5 | 0.57 | 0.00 | 0.00 | 0.00 | 0.00 |
+| 05261 | 5 | 0.75 | 0.57 | 0.57 | 0.57 | 1.00 |
+| 06453 | 10 | 0.67 | 0.09 | 0.09 | 0.11 | 0.30 |
+| 06995 | 5 | 0.00 | 0.00 | 0.00 | 0.00 | 0.33 |
+| 07879 | 5 | 0.33 | 0.33 | 0.33 | 0.33 | 0.57 |
+| 07910 | 10 | 0.40 | 0.57 | 0.33 | 0.46 | 0.75 |
+| 08215 | 5 | 0.33 | 0.33 | 0.33 | 0.57 | 0.75 |
+| 08219 | 10 | 0.18 | 0.18 | 0.00 | 0.00 | 0.00 |
+| 08434 | 5 | 0.67 | 0.53 | 0.38 | 0.53 | 0.59 |
+
+report written to C:\Users\namgu\OneDrive\Desktop\Muktesh\Quantum auto\results\a4_report

@@ -1,0 +1,110 @@
+﻿60 units, 120 tasks
+data uschad_B10_seed0_fold0: train windows 3977, val streams 456, test streams 210, change-free test streams 14
+data uschad_B10_seed1_fold0: train windows 5535, val streams 241, test streams 210, change-free test streams 74
+data uschad_B10_seed2_fold0: train windows 4551, val streams 193, test streams 186, change-free test streams 220
+data uschad_B10_seed3_fold0: train windows 4756, val streams 153, test streams 203, change-free test streams 240
+data uschad_B10_seed4_fold0: train windows 3772, val streams 76, test streams 203, change-free test streams 410
+data uschad_B0_seed0_fold0: train windows 2973, val streams 456, test streams 210, change-free test streams 14
+data uschad_B0_seed1_fold0: train windows 3749, val streams 241, test streams 210, change-free test streams 74
+data uschad_B0_seed2_fold0: train windows 3251, val streams 193, test streams 186, change-free test streams 220
+data uschad_B0_seed3_fold0: train windows 3349, val streams 153, test streams 203, change-free test streams 240
+data uschad_B0_seed4_fold0: train windows 2901, val streams 76, test streams 203, change-free test streams 410
+data afdb_B40_seed0_fold0: train windows 8645, val streams 208, test streams 6, change-free test streams 107
+data afdb_B40_seed0_fold1: train windows 8736, val streams 196, test streams 6, change-free test streams 118
+data afdb_B40_seed0_fold2: train windows 8554, val streams 198, test streams 11, change-free test streams 116
+data afdb_B40_seed0_fold3: train windows 8645, val streams 196, test streams 1, change-free test streams 117
+data afdb_B40_seed0_fold4: train windows 8645, val streams 199, test streams 7, change-free test streams 99
+data afdb_B40_seed1_fold0: train windows 8645, val streams 131, test streams 5, change-free test streams 120
+data afdb_B40_seed1_fold2: train windows 8645, val streams 201, test streams 3, change-free test streams 118
+data afdb_B40_seed1_fold3: train windows 8736, val streams 201, test streams 5, change-free test streams 118
+data afdb_B40_seed1_fold4: train windows 8554, val streams 201, test streams 7, change-free test streams 107
+data afdb_B40_seed2_fold0: train windows 8554, val streams 202, test streams 4, change-free test streams 107
+data afdb_B40_seed1_fold1: train windows 8463, val streams 201, test streams 11, change-free test streams 97
+data afdb_B40_seed2_fold2: train windows 8645, val streams 159, test streams 6, change-free test streams 99
+data afdb_B40_seed2_fold1: train windows 8645, val streams 159, test streams 14, change-free test streams 117
+data afdb_B40_seed2_fold3: train windows 8554, val streams 159, test streams 2, change-free test streams 117
+data afdb_B40_seed2_fold4: train windows 8645, val streams 159, test streams 5, change-free test streams 118
+data afdb_B40_seed3_fold0: train windows 8554, val streams 186, test streams 5, change-free test streams 119
+data afdb_B40_seed3_fold3: train windows 8645, val streams 239, test streams 4, change-free test streams 117
+data afdb_B40_seed3_fold4: train windows 8554, val streams 234, test streams 4, change-free test streams 118
+data afdb_B40_seed3_fold2: train windows 8463, val streams 239, test streams 4, change-free test streams 98
+data afdb_B40_seed3_fold1: train windows 8645, val streams 237, test streams 14, change-free test streams 107
+data afdb_B40_seed4_fold0: train windows 8736, val streams 197, test streams 13, change-free test streams 120
+data afdb_B40_seed4_fold1: train windows 8645, val streams 218, test streams 4, change-free test streams 117
+data afdb_B40_seed4_fold3: train windows 8554, val streams 217, test streams 4, change-free test streams 106
+data afdb_B40_seed4_fold2: train windows 8645, val streams 218, test streams 7, change-free test streams 118
+data afdb_B40_seed4_fold4: train windows 8645, val streams 218, test streams 3, change-free test streams 99
+data afdb_B0_seed0_fold0: train windows 12445, val streams 208, test streams 6, change-free test streams 107
+data afdb_B0_seed0_fold2: train windows 12314, val streams 198, test streams 11, change-free test streams 116
+data afdb_B0_seed0_fold3: train windows 12445, val streams 196, test streams 1, change-free test streams 117
+data afdb_B0_seed0_fold4: train windows 12445, val streams 199, test streams 7, change-free test streams 99
+data afdb_B0_seed1_fold0: train windows 12445, val streams 131, test streams 5, change-free test streams 120
+data afdb_B0_seed0_fold1: train windows 12576, val streams 196, test streams 6, change-free test streams 118
+data afdb_B0_seed1_fold2: train windows 12445, val streams 201, test streams 3, change-free test streams 118
+data afdb_B0_seed1_fold1: train windows 12183, val streams 201, test streams 11, change-free test streams 97
+data afdb_B0_seed1_fold3: train windows 12576, val streams 201, test streams 5, change-free test streams 118
+data afdb_B0_seed1_fold4: train windows 12314, val streams 201, test streams 7, change-free test streams 107
+data afdb_B0_seed2_fold2: train windows 12445, val streams 159, test streams 6, change-free test streams 99
+data afdb_B0_seed2_fold1: train windows 12445, val streams 159, test streams 14, change-free test streams 117
+data afdb_B0_seed2_fold0: train windows 12314, val streams 202, test streams 4, change-free test streams 107
+data afdb_B0_seed2_fold3: train windows 12314, val streams 159, test streams 2, change-free test streams 117
+data afdb_B0_seed2_fold4: train windows 12445, val streams 159, test streams 5, change-free test streams 118
+data afdb_B0_seed3_fold0: train windows 12314, val streams 186, test streams 5, change-free test streams 119
+data afdb_B0_seed3_fold1: train windows 12445, val streams 237, test streams 14, change-free test streams 107
+data afdb_B0_seed3_fold2: train windows 12183, val streams 239, test streams 4, change-free test streams 98
+data afdb_B0_seed3_fold3: train windows 12445, val streams 239, test streams 4, change-free test streams 117
+data afdb_B0_seed3_fold4: train windows 12314, val streams 234, test streams 4, change-free test streams 118
+data afdb_B0_seed4_fold0: train windows 12576, val streams 197, test streams 13, change-free test streams 120
+data afdb_B0_seed4_fold1: train windows 12445, val streams 218, test streams 4, change-free test streams 117
+data afdb_B0_seed4_fold2: train windows 12445, val streams 218, test streams 7, change-free test streams 118
+data afdb_B0_seed4_fold3: train windows 12314, val streams 217, test streams 4, change-free test streams 106
+data afdb_B0_seed4_fold4: train windows 12445, val streams 218, test streams 3, change-free test streams 99
+done uschad_B10_seed4_fold0 qae_l3 1666s
+done uschad_B10_seed3_fold0 qae_l3 1879s
+done uschad_B0_seed4_fold0 qae_l3 1921s
+done uschad_B0_seed3_fold0 qae_l3 2278s
+done uschad_B0_seed2_fold0 qae_l3 2542s
+done uschad_B10_seed2_fold0 qae_l3 2611s
+done uschad_B0_seed1_fold0 qae_l3 2759s
+done uschad_B10_seed1_fold0 qae_l3 2826s
+done uschad_B10_seed0_fold0 qae_l3 3363s
+done afdb_B40_seed2_fold4 qae_l3 3761s
+done uschad_B0_seed0_fold0 qae_l3 4122s
+done afdb_B40_seed2_fold3 qae_l3 4697s
+done afdb_B40_seed0_fold3 qae_l3 4749s
+done afdb_B40_seed1_fold2 qae_l3 4885s
+done afdb_B40_seed3_fold0 qae_l3 5176s
+done afdb_B40_seed0_fold1 qae_l3 5237s
+done afdb_B40_seed1_fold4 qae_l3 5276s
+done afdb_B40_seed0_fold2 qae_l3 5295s
+done afdb_B40_seed0_fold0 qae_l3 5305s
+done afdb_B40_seed0_fold4 qae_l3 5321s
+done afdb_B40_seed2_fold1 qae_l3 5405s
+done afdb_B40_seed3_fold2 qae_l3 5714s
+done afdb_B40_seed2_fold2 qae_l3 5790s
+done afdb_B40_seed1_fold0 qae_l3 5955s
+done afdb_B40_seed4_fold2 qae_l3 53888s
+done afdb_B40_seed3_fold3 qae_l3 55961s
+done afdb_B40_seed1_fold1 qae_l3 56084s
+done afdb_B40_seed2_fold0 qae_l3 56099s
+done afdb_B40_seed4_fold0 qae_l3 56231s
+done afdb_B40_seed1_fold3 qae_l3 56272s
+done afdb_B40_seed3_fold1 qae_l3 56574s
+done afdb_B40_seed3_fold4 qae_l3 56589s
+done afdb_B40_seed4_fold1 qae_l3 55149s
+done afdb_B40_seed4_fold4 qae_l3 55122s
+done uschad_B10_seed0_fold0 qae_l1 1492s
+done uschad_B10_seed1_fold0 qae_l1 1195s
+done uschad_B10_seed2_fold0 qae_l1 1199s
+done uschad_B10_seed3_fold0 qae_l1 1088s
+done uschad_B10_seed4_fold0 qae_l1 604s
+done afdb_B0_seed1_fold0 qae_l3 54339s
+done afdb_B40_seed4_fold3 qae_l3 56363s
+done afdb_B0_seed0_fold0 qae_l3 55913s
+done uschad_B0_seed4_fold0 qae_l1 564s
+done afdb_B0_seed0_fold3 qae_l3 55748s
+done uschad_B0_seed2_fold0 qae_l1 939s
+done uschad_B0_seed3_fold0 qae_l1 1131s
+done uschad_B0_seed1_fold0 qae_l1 1349s
+done afdb_B0_seed0_fold2 qae_l3 56492s
+done uschad_B0_seed0_fold0 qae_l1 1681s

@@ -1,0 +1,8 @@
+#!/bin/bash
+# BOCPD sanity check on synthetic streams (no evaluation data) -> results/a7/bocpd_sanity.json
+#PBS -N a7_bsan
+#PBS -l walltime=01:00:00
+#PBS -j oe
+cd "${PBS_O_WORKDIR:-.}"  # submit from the repository root
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+../qae_env/venv/bin/python -I scripts/bocpd_sanity.py > logs/a7_bocpd_sanity.log 2>&1

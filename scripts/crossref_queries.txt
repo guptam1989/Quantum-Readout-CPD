@@ -1,0 +1,40 @@
+Gupta Wadhvani Rasool Real-time change-point detection deep neural network-based adaptive approach multivariate time series Expert Systems with Applications 2022
+Gupta Wadhvani Rasool Comprehensive analysis of change-point dynamics detection in time series data: A review
+Wang Bernat Vinogradov BC-GAN threshold-free framework unsupervised early fault detection rotating machinery
+Gupta Wadhvani Rasool real-time adaptive model bearing fault classification remaining useful life estimation deep neural network Knowledge-Based Systems
+Gupta Wadhvani Rasool Deep learning-based real-time diagnosis of cardiac diseases through behavioral changes in ECG signals
+Adams MacKay Bayesian online changepoint detection
+Liu Yamada Collier Sugiyama Change-point detection in time-series data by relative density-ratio estimation
+Deldari Smith Xue Salim Time series change point detection with self-supervised contrastive predictive coding
+Arlot Celisse Harchaoui A kernel multiple change-point algorithm via model selection
+Roberts Control chart tests based on geometric moving averages
+Crosier Multivariate generalizations of cumulative sum quality-control schemes
+Hotelling Multivariate quality control illustrated by the air testing of sample bombsights
+Basseville Nikiforov Detection of abrupt changes theory and application
+Tartakovsky Nikiforov Basseville Sequential analysis hypothesis testing and changepoint detection
+Schuld Killoran Quantum machine learning in feature Hilbert spaces
+Havlicek Corcoles Temme Supervised learning with quantum-enhanced feature spaces
+Benedetti Lloyd Sack Fiorentini Parameterized quantum circuits as machine learning models
+Schuld Sweke Meyer Effect of data encoding on the expressive power of variational quantum machine learning models
+Maciejewski Zimboras Oszmaniec Mitigation of readout noise in near-term quantum devices by classical post-processing based on detector tomography
+Nation Kang Sundaresan Gambetta Scalable mitigation of measurement errors on quantum computers
+Biamonte Wittek Pancotti Rebentrost Wiebe Lloyd Quantum machine learning Nature 2017
+Bharti Cervera-Lierta Kyaw Noisy intermediate-scale quantum algorithms Reviews of Modern Physics
+Ngairangbam Spannowsky Takeuchi Anomaly detection in high-energy physics using a quantum autoencoder
+Sakhnenko Hybrid classical-quantum autoencoder for anomaly detection Quantum Machine Intelligence
+Hdaib Rajasegarar Pan Quantum deep learning-based anomaly detection for enhanced network security Quantum Machine Intelligence
+Bulling Blanke Schiele A tutorial on human activity recognition using body-worn inertial sensors
+Wang Chen Hao Peng Hu Deep learning for sensor-based activity recognition: A survey Pattern Recognition Letters
+Lei Yang Jiang Jia Li Nandi Applications of machine learning to machine fault diagnosis: A review and roadmap
+Wilcoxon Individual comparisons by ranking methods
+Friedman The use of ranks to avoid the assumption of normality implicit in the analysis of variance
+Efron Bootstrap methods another look at the jackknife
+Nosek Ebersole DeHaven Mellor The preregistration revolution
+Schmidl Wenig Papenbrock Anomaly detection in time series: a comprehensive evaluation
+Lee Lee Kim Uncertainty-informed dynamic threshold for time series anomaly detection
+Han Fan Huang Han Self-supervised multi-transformation learning for time series anomaly detection
+Kloska Grmanova Rozinajova Expert enhanced dynamic time warping based anomaly detection
+Tscharke Issel Debus Semisupervised anomaly detection using support vector regression with quantum kernel
+Tscharke Wolter Wolf Applying quantum autoencoders for time series anomaly detection
+Ustad Logacjov HAR70+ dataset older adults activity recognition accelerometer
+Kingma Ba Adam a method for stochastic optimization

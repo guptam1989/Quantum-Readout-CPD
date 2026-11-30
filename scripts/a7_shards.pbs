@@ -1,0 +1,17 @@
+#!/bin/bash
+# A7: 8 independent single-process shards per job (same pattern as a6_shards.pbs).
+#   qsub -q workq -l select=1:ncpus=8:mem=30gb:ngpus=0 -v TASKS=base7 scripts/a7_shards.pbs
+#   optional: DATASETS=harth+dsads SEEDS=0-19   (use + inside values: qsub -v splits on commas)
+#PBS -N a7_shards
+#PBS -l walltime=24:00:00
+#PBS -j oe
+cd "${PBS_O_WORKDIR:-.}"  # submit from the repository root
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 QAE_WORKERS=1
+PY="../qae_env/venv/bin/python -I"
+TASKS=${TASKS//+/,}; DATASETS=${DATASETS//+/,}
+DS=${DATASETS:-harth,har70plus,dsads,paderborn,uschad,motionsense,wisdm,cwru,pamap2}
+SD=${SEEDS:-0-19}
+for j in 0 1 2 3 4 5 6 7; do
+  $PY run_a7.py --tasks $TASKS --datasets $DS --seeds $SD --shard $j/8 > logs/a7_${TASKS//,/_}_${j}of8.log 2>&1 &
+done
+wait

@@ -1,0 +1,36 @@
+#!/bin/bash
+# Amendment A8 Stage H through PBS (institute HPC manual: every computational job goes through the scheduler).
+# For each run in RUNS (run:backend:parts, separated by +): submit every part that has no job file yet (a part is never sent twice),
+# wait for and collect every part (service.job(id).result(); job ids and quantum time are printed and logged in results/a8/hw8_jobs.log),
+# then merge the run into shot pools. Runs are processed one after the other, so the budget check of a later run sees the measured usage
+# of the earlier ones. The job is not rerunnable (-r n), so PBS can never resubmit hardware jobs on its own.
+#   qsub -W depend=afterany:<id> -v RUNS=main:ibm_kingston:3+fez:ibm_fez:2 scripts/hw8_run.pbs
+#   qsub -a <[[CC]YY]MMDDhhmm> -v RUNS=rerun:ibm_kingston:1 scripts/hw8_run.pbs
+#PBS -N qae_hw8_ibm
+#PBS -l select=1:ncpus=1:mem=8gb:ngpus=0
+#PBS -l walltime=24:00:00
+#PBS -j oe
+#PBS -r n
+cd "${PBS_O_WORKDIR:-.}"
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+PY="../qae_env/venv/bin/python -I"
+RUNS=${RUNS:-main:ibm_kingston:3}
+echo "start $(date -u +%FT%TZ) runs $RUNS"
+for spec in ${RUNS//+/ }; do
+  IFS=: read -r RUN BACKEND OF <<< "$spec"
+  B=${BACKEND#ibm_}
+  echo "== run $RUN on $BACKEND in $OF part(s) $(date -u +%FT%TZ)"
+  $PY hw8.py sim --run "$RUN" || { echo "simulator check of run $RUN failed, nothing submitted"; exit 1; }
+  for p in $(seq 1 "$OF"); do
+    F=results/a8/hw8_job_${B}_${RUN}_${p}of${OF}.json
+    if [ -f "$F" ]; then echo "part $p already submitted ($F)"; continue; fi
+    $PY hw8.py submit --real --run "$RUN" --backend "$BACKEND" --part "$p" --of "$OF" || { echo "part $p not submitted, stopping"; exit 1; }
+  done
+  for p in $(seq 1 "$OF"); do
+    F=results/a8/hw8_job_${B}_${RUN}_${p}of${OF}.json
+    $PY hw8.py collect --job "$F" || { echo "collect of part $p failed, stopping"; exit 1; }
+  done
+  $PY hw8.py pools --backend "$BACKEND" --run "$RUN" || exit 1
+done
+$PY hw8.py ledger
+echo "end $(date -u +%FT%TZ)"

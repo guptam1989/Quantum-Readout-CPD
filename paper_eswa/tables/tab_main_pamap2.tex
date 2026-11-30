@@ -1,0 +1,17 @@
+\begin{tabular}{lcccccc}
+\toprule
+Method & F1 [95\% CI] & Prec. & Rec. & Delay (s) & FA/1000 & Seeds \\
+\midrule
+Z+X combined, 1+1 shots & 0.795 [0.767, 0.822] & 0.980 & 0.673 & 5.5 & 1.19 & 20 \\
+Z+X combined, 8+8 shots & 0.842 [0.796, 0.887] & 0.977 & 0.751 & 4.5 & 1.29 & 20 \\
+Z+X chart, 1+1 shots & 0.733 [0.697, 0.768] & 0.972 & 0.594 & 5.0 & 1.25 & 20 \\
+Z+X per-window score, 1+1 shots & 0.829 [0.809, 0.849] & 0.977 & 0.723 & 5.5 & 1.11 & 20 \\
+Classical two-moment combined & 0.852 [0.811, 0.893] & 0.970 & 0.771 & 3.0 & 1.62 & 20 \\
+Classical AE $h=1$ & 0.855 [0.823, 0.887] & 0.987 & 0.759 & 6.0 & 1.27 & 20 \\
+SSA-AN-AE (earlier design) & 0.918 [0.905, 0.931] & 0.969 & 0.874 & 3.0 & 2.05 & 20 \\
+LSTM autoencoder & 0.887 [0.861, 0.913] & 0.980 & 0.812 & 6.0 & 1.51 & 20 \\
+BOCPD (m=20) & 0.884 [0.864, 0.905] & 0.929 & 0.846 & 3.0 & 3.11 & 20 \\
+Trained QAE $L=1$, exact & 0.749 [0.702, 0.795] & 0.990 & 0.614 & 8.0 & 1.16 & 20 \\
+Spectral QAE (optimal), exact & 0.863 [0.829, 0.897] & 0.981 & 0.776 & 5.0 & 1.27 & 20 \\
+\bottomrule
+\end{tabular}
