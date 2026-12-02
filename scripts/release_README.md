@@ -1,7 +1,7 @@
 # Quantum-Readout-CPD
 
 Code, analysis plan, IBM hardware outcomes and every result file for the paper
-*Signed three-basis readout with calibrated cumulative sums for online detection of coherent faults in superconducting quantum processors*
+*Real-time detection and diagnosis of coherent faults in superconducting quantum processors using signed three-basis readout*
 (M. Gupta and P. Kumar, submitted to Expert Systems with Applications).
 
 The proposed monitor prepares the equator state on every qubit of an eight-qubit register, reads it a few times in the Z, Y and X bases,
